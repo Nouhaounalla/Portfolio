@@ -6,17 +6,13 @@
   <title>Nouha Aounallah · Junior Full-Stack Developer</title>
   <meta name="description" content="Portfolio of Nouha Aounallah, Junior Full-Stack Developer and Computer Science student at ISITCom, Tunisia.">
   <style>
-    /* =========================================================
-       THEME: change colors here
-       ========================================================= */
     :root {
       --bg: #fbfbfa;
       --surface: #ffffff;
       --text: #1f2328;
       --muted: #5c636b;
       --border: #e6e6e3;
-      --accent: #3d6b8f;          /* soft blue */
-      --accent-soft: #eaf1f6;
+      --accent: #3d6b8f;      --accent-soft: #eaf1f6;
       --radius: 10px;
       --maxw: 860px;
       --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -55,7 +51,6 @@
     }
     .skip-link:focus { left: 8px; z-index: 100; }
 
-    /* ---------- Header ---------- */
     header.site {
       position: sticky; top: 0; z-index: 10;
       background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -83,7 +78,6 @@
     .icon-btn:hover { color: var(--text); border-color: var(--muted); }
     #themeToggle { font-size: 15px; font-weight: 400; }
 
-    /* ---------- Sections ---------- */
     section { padding: 72px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 60px; }
     section:last-of-type { border-bottom: none; }
     h2 {
@@ -94,7 +88,6 @@
     h3 { font-size: 1.02rem; font-weight: 600; }
     .muted { color: var(--muted); }
 
-    /* ---------- Hero ---------- */
     .hero { padding: 110px 0 96px; }
     .hero .eyebrow { color: var(--accent); font-weight: 500; font-size: .95rem; margin-bottom: 14px; }
     .hero h1 {
@@ -118,7 +111,6 @@
     .btn-ghost { color: var(--accent); }
     .btn-ghost:hover { background: var(--accent-soft); }
 
-    /* ---------- About ---------- */
     .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; }
     .about-grid p + p { margin-top: 14px; }
     .side-list { list-style: none; }
@@ -139,7 +131,6 @@
     #hikingToggle[aria-expanded="true"] .pill-hint { transform: rotate(180deg); }
     .interests-note { font-size: .82rem; color: var(--muted); margin-top: 10px; }
 
-    /* ---------- Hiking gallery ---------- */
     .hiking-head { display: flex; align-items: baseline; justify-content: space-between; }
     .hiking-close { font-weight: 500; padding: 0 14px; }
     .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -149,7 +140,6 @@
     }
     .side-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
 
-    /* ---------- Skills ---------- */
     .skill-group { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
     .skill-group:last-child { border-bottom: none; }
     .skill-group h3 { font-size: .95rem; color: var(--muted); font-weight: 500; padding-top: 4px; }
@@ -159,7 +149,6 @@
       padding: 4px 12px; border-radius: 999px; font-size: .88rem;
     }
 
-    /* ---------- Timeline ---------- */
     .timeline { list-style: none; border-left: 2px solid var(--border); padding-left: 26px; }
     .timeline li { position: relative; padding-bottom: 30px; }
     .timeline li:last-child { padding-bottom: 0; }
@@ -172,7 +161,6 @@
     .timeline .org { color: var(--muted); font-size: .95rem; margin-bottom: 4px; }
     .timeline p { font-size: .95rem; }
 
-    /* ---------- Projects ---------- */
     .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -187,7 +175,6 @@
     .card a.link { font-size: .9rem; font-weight: 500; }
     .card.featured { grid-column: span 2; }
 
-    /* ---------- Certifications ---------- */
     .cert-list { list-style: none; }
     .cert-list li {
       display: grid; grid-template-columns: 1fr auto; gap: 4px 20px;
@@ -220,7 +207,34 @@
     }
     .learning strong { color: var(--text); font-weight: 600; }
 
-    /* ---------- Contact ---------- */
+    .cert-hint { font-size: .85rem; color: var(--muted); margin-bottom: 12px; }
+    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 8px; }
+    .cert-card { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .cert-thumb {
+      display: block; padding: 0; border: 1px solid var(--border); border-radius: 8px;
+      overflow: hidden; background: var(--surface); cursor: zoom-in; aspect-ratio: 1.414 / 1;
+      transition: border-color .2s, transform .2s; width: 100%; position: relative;
+    }
+    a.cert-thumb { cursor: pointer; }
+    .cert-thumb:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+    .cert-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cert-fallback { display: none; }
+    .cert-thumb.no-img { display: grid; place-items: center; background: var(--accent-soft); }
+    .cert-thumb.no-img .cert-fallback { display: block; color: var(--accent); font-size: .9rem; font-weight: 500; padding: 12px; text-align: center; }
+    .cert-card figcaption { display: flex; flex-direction: column; line-height: 1.35; }
+    .cert-card .name { font-weight: 500; font-size: .92rem; }
+    .cert-card .issuer, .cert-card .date { color: var(--muted); font-size: .82rem; }
+
+    .cert-dialog {
+      margin: auto; border: none; border-radius: 12px; padding: 16px; max-width: min(1000px, 94vw);
+      background: var(--surface); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+    .cert-dialog::backdrop { background: rgba(15, 17, 20, .7); }
+    .cert-dialog form { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+    .cert-close { font-weight: 500; padding: 0 14px; }
+    .cert-dialog img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: contain; border-radius: 6px; }
+    .cert-dialog-caption { margin-top: 10px; font-size: .92rem; color: var(--muted); text-align: center; }
+
     .contact p.lead { color: var(--muted); max-width: 520px; margin-bottom: 26px; }
     .contact-links { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
     .contact-links a {
@@ -233,7 +247,6 @@
 
     footer { padding: 34px 0 44px; text-align: center; color: var(--muted); font-size: .85rem; }
 
-    /* ---------- Responsive ---------- */
     @media (max-width: 720px) {
       body { font-size: 16px; }
       nav ul li.nav-link { display: none; }
@@ -246,6 +259,7 @@
       .cert-list li { grid-template-columns: 1fr; }
       .cert-list .date { grid-row: auto; grid-column: 1; }
       .course-grid { grid-template-columns: 1fr; }
+      .cert-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
     }
 
@@ -255,13 +269,6 @@
   </style>
 </head>
 <body>
-  <!--
-    TRANSLATIONS
-    Any element with data-i18n="key" gets its text from the TRANSLATIONS
-    object in the <script> at the bottom of this file. The English text
-    written in the HTML is used as the English version automatically.
-    Dates use data-date="YYYY-MM" and are formatted in the chosen language.
-  -->
   <a href="#main" class="skip-link" data-i18n="skip">Skip to content</a>
 
   <header class="site">
@@ -286,7 +293,6 @@
   </header>
 
   <main id="main">
-    <!-- ================= HERO ================= -->
     <section class="hero" id="top">
       <div class="container">
         <p class="eyebrow" data-i18n="hero.title">Junior Full-Stack Developer</p>
@@ -298,7 +304,6 @@
       </div>
     </section>
 
-    <!-- ================= ABOUT ================= -->
     <section id="about">
       <div class="container">
         <h2 data-i18n="about.h">About</h2>
@@ -335,8 +340,6 @@
       </div>
     </section>
 
-    <!-- ================= HIKING PHOTOS (hidden until "Hiking" is clicked) =================
-         Photos live in the "randonnees" folder next to this file. -->
     <section id="hiking" class="hiking" hidden>
       <div class="container">
         <div class="hiking-head">
@@ -354,7 +357,6 @@
       </div>
     </section>
 
-    <!-- ================= SKILLS ================= -->
     <section id="skills">
       <div class="container">
         <h2 data-i18n="skills.h">Skills</h2>
@@ -381,7 +383,6 @@
       </div>
     </section>
 
-    <!-- ================= EXPERIENCE ================= -->
     <section id="experience">
       <div class="container">
         <h2 data-i18n="exp.h">Experience &amp; Education</h2>
@@ -401,7 +402,6 @@
       </div>
     </section>
 
-    <!-- ================= PROJECTS ================= -->
     <section id="projects">
       <div class="container">
         <h2 data-i18n="proj.h">Projects</h2>
@@ -458,16 +458,65 @@
       </div>
     </section>
 
-    <!-- ================= CERTIFICATIONS ================= -->
-    <!-- Course titles stay in English: they are the official DataCamp names. -->
     <section id="certifications">
       <div class="container">
         <h2 data-i18n="cert.h">Certifications &amp; Events</h2>
 
-        <p class="sub-heading" data-i18n="cert.track">Skill Track</p>
-        <ul class="cert-list">
-          <li><span class="name"><a href="https://www.datacamp.com/statement-of-accomplishment/track/83f368aae955b4a721be69726035ea619e495f79" target="_blank" rel="noopener">Python Programming Fundamentals</a></span><span class="issuer" data-i18n="cert.trackIssuer">DataCamp · Skill Track</span><span class="date" data-date="2025-03"></span></li>
-        </ul>
+        <p class="sub-heading" data-i18n="cert.gallery">Certificates</p>
+        <p class="cert-hint" data-i18n="cert.hint">Click a certificate to see it full size.</p>
+        <div class="cert-grid">
+          <figure class="cert-card">
+            <a class="cert-thumb" href="https://www.datacamp.com/statement-of-accomplishment/track/83f368aae955b4a721be69726035ea619e495f79" target="_blank" rel="noopener" aria-label="Open the DataCamp certificate">
+              <img src="https://www.datacamp.com/statement-of-accomplishment/badge/track/83f368aae955b4a721be69726035ea619e495f79.png" alt="" loading="lazy" onerror="this.parentNode.classList.add('no-img'); this.remove();">
+              <span class="cert-fallback" data-i18n="cert.dcFallback">View the certificate on DataCamp ↗</span>
+            </a>
+            <figcaption>
+              <span class="name">Python Programming Fundamentals</span>
+              <span class="issuer" data-i18n="cert.trackIssuer">DataCamp · Skill Track</span>
+              <span class="date" data-date="2025-03"></span>
+            </figcaption>
+          </figure>
+          <figure class="cert-card">
+            <button type="button" class="cert-thumb" data-full="certificats/liltech-2026.jpg" aria-label="Open certificate">
+              <img src="certificats/liltech-2026.jpg" alt="" loading="lazy">
+            </button>
+            <figcaption>
+              <span class="name" data-i18n="ev.liltech">LILTECH 2026 Hackathon: Certificate of Appreciation</span>
+              <span class="issuer" data-i18n="ev.liltechIssuer">GDG On Campus EPI × ISITCom Google Club · Team “LilHackers”</span>
+              <span class="date" data-date="2026-11"></span>
+            </figcaption>
+          </figure>
+          <figure class="cert-card">
+            <button type="button" class="cert-thumb" data-full="certificats/explore-debate-2026.jpg" aria-label="Open certificate">
+              <img src="certificats/explore-debate-2026.jpg" alt="" loading="lazy">
+            </button>
+            <figcaption>
+              <span class="name" data-i18n="ev.explore">Workshop: “Explore, Debate &amp; Shape Your Future”</span>
+              <span class="issuer">ISITCom Google Club</span>
+              <span class="date" data-date="2026-11"></span>
+            </figcaption>
+          </figure>
+          <figure class="cert-card">
+            <button type="button" class="cert-thumb" data-full="certificats/backend-workshop-2026.jpg" aria-label="Open certificate">
+              <img src="certificats/backend-workshop-2026.jpg" alt="" loading="lazy">
+            </button>
+            <figcaption>
+              <span class="name" data-i18n="ev.backend">Backend Development Workshop</span>
+              <span class="issuer">ISITCom Google Club</span>
+              <span class="date" data-date="2026-04"></span>
+            </figcaption>
+          </figure>
+          <figure class="cert-card">
+            <button type="button" class="cert-thumb" data-full="certificats/react-workshop-2026.jpg" aria-label="Open certificate">
+              <img src="certificats/react-workshop-2026.jpg" alt="" loading="lazy">
+            </button>
+            <figcaption>
+              <span class="name" data-i18n="ev.react">“Start Your React Journey” Workshop</span>
+              <span class="issuer">ISITCom Google Club</span>
+              <span class="date" data-date="2026-04"></span>
+            </figcaption>
+          </figure>
+        </div>
 
         <p class="sub-heading"><span data-i18n="cert.courses">Courses</span> <span class="count" data-i18n="cert.count">· 15 completed on DataCamp</span></p>
         <ul class="course-grid">
@@ -490,17 +539,9 @@
 
         <p class="learning" data-i18n="cert.learning"><strong>Currently learning:</strong> Associate Data Scientist in Python (career track), SQL Fundamentals, Python Data Fundamentals, Developing AI Applications</p>
 
-        <p class="sub-heading" data-i18n="cert.events">Hackathons &amp; Workshops</p>
-        <ul class="cert-list">
-          <li><span class="name" data-i18n="ev.liltech">LILTECH 2026 Hackathon: Certificate of Appreciation</span><span class="issuer" data-i18n="ev.liltechIssuer">GDG On Campus EPI × ISITCom Google Club · Team “LilHackers”</span><span class="date" data-date="2026-11"></span></li>
-          <li><span class="name" data-i18n="ev.explore">Workshop: “Explore, Debate &amp; Shape Your Future”</span><span class="issuer">ISITCom Google Club</span><span class="date" data-date="2026-11"></span></li>
-          <li><span class="name" data-i18n="ev.backend">Backend Development Workshop</span><span class="issuer">ISITCom Google Club</span><span class="date" data-date="2026-04"></span></li>
-          <li><span class="name" data-i18n="ev.react">“Start Your React Journey” Workshop</span><span class="issuer">ISITCom Google Club</span><span class="date" data-date="2026-04"></span></li>
-        </ul>
       </div>
     </section>
 
-    <!-- ================= CONTACT ================= -->
     <section id="contact" class="contact">
       <div class="container">
         <h2 data-i18n="contact.h">Contact</h2>
@@ -529,15 +570,17 @@
     </section>
   </main>
 
+  <dialog id="certDialog" class="cert-dialog">
+    <form method="dialog"><button class="icon-btn cert-close" data-i18n="hike.close">Close ✕</button></form>
+    <img id="certDialogImg" src="" alt="">
+    <p id="certDialogCaption" class="cert-dialog-caption"></p>
+  </dialog>
+
   <footer>
     <div class="container">© <span id="year">2026</span> Nouha Aounallah</div>
   </footer>
 
   <script>
-    /* =========================================================
-       FRENCH TRANSLATIONS: edit the French text here.
-       (English comes from the HTML above.)
-       ========================================================= */
     var FR = {
       "skip": "Aller au contenu",
       "nav.about": "À propos",
@@ -607,7 +650,9 @@
       "cert.courses": "Cours",
       "cert.count": "· 15 terminés sur DataCamp",
       "cert.learning": "<strong>En cours d'apprentissage :</strong> Associate Data Scientist in Python (parcours carrière), SQL Fundamentals, Python Data Fundamentals, Developing AI Applications",
-      "cert.events": "Hackathons & Ateliers",
+      "cert.gallery": "Certificats",
+      "cert.hint": "Cliquez sur un certificat pour l'afficher en grand.",
+      "cert.dcFallback": "Voir le certificat sur DataCamp ↗",
       "ev.liltech": "Hackathon LILTECH 2026 : Certificat de reconnaissance",
       "ev.liltechIssuer": "GDG On Campus EPI × ISITCom Google Club · Équipe « LilHackers »",
       "ev.explore": "Atelier « Explore, Debate &amp; Shape Your Future »",
@@ -628,10 +673,8 @@
     (function () {
       var root = document.documentElement;
 
-      /* ---------- Language ---------- */
       var langBtn = document.getElementById('langToggle');
       var nodes = document.querySelectorAll('[data-i18n]');
-      // Remember the English text written in the HTML
       nodes.forEach(function (el) { el.dataset.en = el.innerHTML; });
 
       function formatDates(lang) {
@@ -655,7 +698,10 @@
         document.querySelectorAll('[data-i18n-alt]').forEach(function (img) {
           img.alt = (lang === 'fr' ? FR['hike.alt'] : 'Hiking, photo') + ' ' + img.dataset.n;
         });
-        // The button shows the OTHER language
+        document.querySelectorAll('.cert-thumb').forEach(function (t) {
+          var n = t.parentNode.querySelector('.name').textContent;
+          t.setAttribute('aria-label', (lang === 'fr' ? 'Ouvrir le certificat : ' : 'Open certificate: ') + n);
+        });
         langBtn.textContent = lang === 'fr' ? 'EN' : 'FR';
         langBtn.lang = lang === 'fr' ? 'en' : 'fr';
         langBtn.setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer en français');
@@ -667,7 +713,6 @@
         setLang(root.lang === 'fr' ? 'en' : 'fr');
       });
 
-      /* ---------- Dark mode ---------- */
       var themeBtn = document.getElementById('themeToggle');
       function updateThemeLabel() {
         var dark = root.getAttribute('data-theme') === 'dark';
@@ -688,7 +733,6 @@
         try { localStorage.setItem('theme', next); } catch (e) {}
       });
 
-      /* ---------- Hiking photos toggle ---------- */
       var hikeBtn = document.getElementById('hikingToggle');
       var hikeSection = document.getElementById('hiking');
       function setHiking(show) {
@@ -707,11 +751,23 @@
       });
       document.getElementById('hikingClose').addEventListener('click', function () { setHiking(false); });
 
-      /* ---------- Start-up ---------- */
+      var dlg = document.getElementById('certDialog');
+      var dlgImg = document.getElementById('certDialogImg');
+      var dlgCap = document.getElementById('certDialogCaption');
+      document.querySelectorAll('button.cert-thumb').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cap = btn.parentNode.querySelector('.name').textContent;
+          dlgImg.src = btn.dataset.full;
+          dlgImg.alt = cap;
+          dlgCap.textContent = cap;
+          if (dlg.showModal) dlg.showModal(); else window.open(btn.dataset.full, '_blank');
+        });
+      });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
       var savedTheme = null, savedLang = null;
       try { savedTheme = localStorage.getItem('theme'); savedLang = localStorage.getItem('lang'); } catch (e) {}
       if (savedTheme === 'dark') setTheme('dark');
-      // Saved choice first, otherwise follow the visitor's browser language
       var startLang = savedLang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
       setLang(startLang);
 
