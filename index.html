@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nouha Aounallah · Junior Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Nouha Aounallah, Junior Full-Stack Developer and Computer Science student at ISITCom, Tunisia.">
+  <style>
+    /* =========================================================
+       THEME: change colors here
+       ========================================================= */
+    :root {
+      --bg: #fbfbfa;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #5c636b;
+      --border: #e6e6e3;
+      --accent: #3d6b8f;          /* soft blue */
+      --accent-soft: #eaf1f6;
+      --radius: 10px;
+      --maxw: 860px;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    [data-theme="dark"] {
+      --bg: #15171a;
+      --surface: #1c1f23;
+      --text: #e8e9ea;
+      --muted: #a2a8ae;
+      --border: #2c3036;
+      --accent: #8db4d3;
+      --accent-soft: #22303b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+      transition: background .2s, color .2s;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    .skip-link {
+      position: absolute; left: -999px; top: 8px;
+      background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 6px;
+    }
+    .skip-link:focus { left: 8px; z-index: 100; }
+
+    /* ---------- Header ---------- */
+    header.site {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    header.site .container {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .logo { font-family: var(--font-serif); font-size: 1.15rem; color: var(--text); font-weight: 600; }
+    .logo:hover { text-decoration: none; }
+    nav ul { display: flex; gap: 22px; list-style: none; align-items: center; }
+    nav a { color: var(--muted); font-size: .92rem; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+    .controls { display: flex; gap: 8px; }
+
+    .icon-btn {
+      background: none; border: 1px solid var(--border); color: var(--muted);
+      height: 34px; min-width: 34px; padding: 0 9px; border-radius: 999px; cursor: pointer;
+      display: grid; place-items: center; font-size: 13px; font-weight: 600; font-family: inherit;
+      letter-spacing: .03em;
+      transition: border-color .2s, color .2s;
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--muted); }
+    #themeToggle { font-size: 15px; font-weight: 400; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 60px; }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem; font-weight: 600; margin-bottom: 28px;
+      letter-spacing: -.01em;
+    }
+    h3 { font-size: 1.02rem; font-weight: 600; }
+    .muted { color: var(--muted); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 110px 0 96px; }
+    .hero .eyebrow { color: var(--accent); font-weight: 500; font-size: .95rem; margin-bottom: 14px; }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
+      line-height: 1.12; font-weight: 600; letter-spacing: -.02em;
+      margin-bottom: 18px;
+    }
+    .hero p.lead { font-size: 1.15rem; color: var(--muted); max-width: 560px; margin-bottom: 34px; }
+    .hero .location { font-size: .92rem; color: var(--muted); margin-bottom: 30px; }
+
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 8px;
+      font-size: .95rem; font-weight: 500; margin-right: 10px; margin-bottom: 10px;
+      border: 1px solid var(--accent); transition: background .2s, color .2s;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    [data-theme="dark"] .btn-primary { color: #15171a; }
+    .btn-primary:hover { opacity: .9; }
+    .btn-ghost { color: var(--accent); }
+    .btn-ghost:hover { background: var(--accent-soft); }
+
+    /* ---------- About ---------- */
+    .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; }
+    .about-grid p + p { margin-top: 14px; }
+    .side-list { list-style: none; }
+    .side-list li { padding: 8px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; font-size: .95rem; }
+    .side-list li:last-child { border-bottom: none; }
+    .side-gap { margin-top: 30px; }
+    .interests { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 14px; font-size: .92rem; background: var(--surface);
+      color: var(--text); font-family: inherit; line-height: 1.5;
+    }
+    .pill-action { cursor: pointer; transition: border-color .2s, background .2s; }
+    .pill-action:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+    .pill-hint { color: var(--accent); font-size: .8rem; transition: transform .2s; }
+    #hikingToggle[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    #hikingToggle[aria-expanded="true"] .pill-hint { transform: rotate(180deg); }
+    .interests-note { font-size: .82rem; color: var(--muted); margin-top: 10px; }
+
+    /* ---------- Hiking gallery ---------- */
+    .hiking-head { display: flex; align-items: baseline; justify-content: space-between; }
+    .hiking-close { font-weight: 500; padding: 0 14px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .gallery img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--accent-soft);
+    }
+    .side-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+
+    /* ---------- Skills ---------- */
+    .skill-group { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .skill-group:last-child { border-bottom: none; }
+    .skill-group h3 { font-size: .95rem; color: var(--muted); font-weight: 500; padding-top: 4px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+    .tags li {
+      background: var(--accent-soft); color: var(--text);
+      padding: 4px 12px; border-radius: 999px; font-size: .88rem;
+    }
+
+    /* ---------- Timeline ---------- */
+    .timeline { list-style: none; border-left: 2px solid var(--border); padding-left: 26px; }
+    .timeline li { position: relative; padding-bottom: 30px; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: ""; position: absolute; left: -33px; top: 7px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+    }
+    .timeline .date { font-size: .85rem; color: var(--accent); font-weight: 500; }
+    .timeline .org { color: var(--muted); font-size: .95rem; margin-bottom: 4px; }
+    .timeline p { font-size: .95rem; }
+
+    /* ---------- Projects ---------- */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; display: flex; flex-direction: column;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: .94rem; flex-grow: 1; margin-bottom: 14px; }
+    .card .tags { margin-bottom: 16px; }
+    .card .tags li { font-size: .8rem; padding: 2px 10px; }
+    .card a.link { font-size: .9rem; font-weight: 500; }
+    .card.featured { grid-column: span 2; }
+
+    /* ---------- Certifications ---------- */
+    .cert-list { list-style: none; }
+    .cert-list li {
+      display: grid; grid-template-columns: 1fr auto; gap: 4px 20px;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .cert-list li:last-child { border-bottom: none; }
+    .cert-list .name { font-weight: 500; }
+    .cert-list .name a { color: var(--text); }
+    .cert-list .name a:hover { color: var(--accent); }
+    .cert-list .issuer { color: var(--muted); font-size: .9rem; grid-column: 1; }
+    .cert-list .date { color: var(--muted); font-size: .88rem; grid-row: 1; grid-column: 2; white-space: nowrap; }
+    .sub-heading { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; margin: 34px 0 6px; }
+    .sub-heading:first-of-type { margin-top: 0; }
+    .sub-heading .count { text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+    .course-grid {
+      list-style: none; display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 0 28px; margin-top: 6px;
+    }
+    .course-grid li {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: .93rem;
+    }
+    .course-grid a { color: var(--text); }
+    .course-grid a:hover { color: var(--accent); }
+    .course-grid span { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+    .learning {
+      margin-top: 22px; font-size: .92rem; color: var(--muted);
+      background: var(--accent-soft); padding: 12px 16px; border-radius: 8px;
+    }
+    .learning strong { color: var(--text); font-weight: 600; }
+
+    /* ---------- Contact ---------- */
+    .contact p.lead { color: var(--muted); max-width: 520px; margin-bottom: 26px; }
+    .contact-links { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-links a {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid var(--border); padding: 10px 18px; border-radius: 8px;
+      color: var(--text); font-size: .95rem; transition: border-color .2s, background .2s;
+    }
+    .contact-links a:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+    .contact-links svg { width: 17px; height: 17px; fill: currentColor; }
+
+    footer { padding: 34px 0 44px; text-align: center; color: var(--muted); font-size: .85rem; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      nav ul li.nav-link { display: none; }
+      section { padding: 56px 0; }
+      .hero { padding: 72px 0 64px; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .skill-group { grid-template-columns: 1fr; gap: 8px; }
+      .cards { grid-template-columns: 1fr; }
+      .card.featured { grid-column: span 1; }
+      .cert-list li { grid-template-columns: 1fr; }
+      .cert-list .date { grid-row: auto; grid-column: 1; }
+      .course-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    TRANSLATIONS
+    Any element with data-i18n="key" gets its text from the TRANSLATIONS
+    object in the <script> at the bottom of this file. The English text
+    written in the HTML is used as the English version automatically.
+    Dates use data-date="YYYY-MM" and are formatted in the chosen language.
+  -->
+  <a href="#main" class="skip-link" data-i18n="skip">Skip to content</a>
+
+  <header class="site">
+    <div class="container">
+      <a href="#top" class="logo" aria-label="Nouha Aounallah">Nouha A.</a>
+      <nav aria-label="Main">
+        <ul>
+          <li class="nav-link"><a href="#about" data-i18n="nav.about">About</a></li>
+          <li class="nav-link"><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+          <li class="nav-link"><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li class="nav-link"><a href="#certifications" data-i18n="nav.certs">Certifications</a></li>
+          <li class="nav-link"><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li class="controls">
+            <button class="icon-btn" id="langToggle" type="button" aria-label="Passer en français" lang="fr">FR</button>
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode">
+              <span aria-hidden="true">☾</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="container">
+        <p class="eyebrow" data-i18n="hero.title">Junior Full-Stack Developer</p>
+        <h1 data-i18n="hero.hi">Hi, I'm Nouha Aounallah.</h1>
+        <p class="lead" data-i18n="hero.lead">Computer Science student who enjoys building clean, useful things for the web, and exploring data with Python along the way.</p>
+        <p class="location" data-i18n="hero.location">Sousse, Tunisia · Open to internships</p>
+        <a href="#projects" class="btn btn-primary" data-i18n="hero.cta1">View projects</a>
+        <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta2">Contact me</a>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about">
+      <div class="container">
+        <h2 data-i18n="about.h">About</h2>
+        <div class="about-grid">
+          <div>
+            <p data-i18n="about.p1">I'm a third-year Computer Science student at ISITCom (Hammam Sousse), passionate about programming, with a particular interest in web development and graphic design.</p>
+            <p data-i18n="about.p2">I like turning ideas into working projects, from front-end interfaces to data analysis in Python. I'm currently looking for an internship where I can put my skills into practice, learn from experienced developers, and contribute to real products.</p>
+          </div>
+          <div>
+            <p class="side-title" data-i18n="about.lang">Languages</p>
+            <ul class="side-list">
+              <li><span data-i18n="lang.ar">Arabic</span><span class="muted" data-i18n="lang.native">Native</span></li>
+              <li><span data-i18n="lang.fr">French</span><span class="muted" data-i18n="lang.fluent">Fluent</span></li>
+              <li><span data-i18n="lang.en">English</span><span class="muted" data-i18n="lang.fluent">Fluent</span></li>
+            </ul>
+
+            <p class="side-title side-gap" data-i18n="about.interests">Interests</p>
+            <ul class="interests">
+              <li>
+                <button type="button" class="pill pill-action" id="hikingToggle" aria-expanded="false" aria-controls="hiking">
+                  <span aria-hidden="true">🥾</span> <span data-i18n="int.hiking">Hiking</span> <span class="pill-hint" aria-hidden="true">▾</span>
+                </button>
+              </li>
+              <li><span class="pill"><span aria-hidden="true">🎵</span> <span data-i18n="int.music">Music</span></span></li>
+              <li>
+                <a class="pill pill-action" href="https://www.chess.com/member/hm13nouha" target="_blank" rel="noopener noreferrer">
+                  <span aria-hidden="true">♟️</span> <span data-i18n="int.chess">Chess</span> <span class="pill-hint" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+            <p class="interests-note" data-i18n="int.note">Click Hiking for photos, or Chess to play me on chess.com.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HIKING PHOTOS (hidden until "Hiking" is clicked) =================
+         Photos live in the "randonnees" folder next to this file. -->
+    <section id="hiking" class="hiking" hidden>
+      <div class="container">
+        <div class="hiking-head">
+          <h2 data-i18n="hike.h">Hiking</h2>
+          <button type="button" class="icon-btn hiking-close" id="hikingClose" data-i18n="hike.close">Close ✕</button>
+        </div>
+        <div class="gallery">
+          <img src="randonnees/randonnee-1.jpg" alt="Hiking, photo 1" data-i18n-alt="hike.alt" data-n="1" loading="lazy">
+          <img src="randonnees/randonnee-2.jpg" alt="Hiking, photo 2" data-i18n-alt="hike.alt" data-n="2" loading="lazy">
+          <img src="randonnees/randonnee-3.jpg" alt="Hiking, photo 3" data-i18n-alt="hike.alt" data-n="3" loading="lazy">
+          <img src="randonnees/randonnee-4.jpg" alt="Hiking, photo 4" data-i18n-alt="hike.alt" data-n="4" loading="lazy">
+          <img src="randonnees/randonnee-5.jpg" alt="Hiking, photo 5" data-i18n-alt="hike.alt" data-n="5" loading="lazy">
+          <img src="randonnees/randonnee-6.jpg" alt="Hiking, photo 6" data-i18n-alt="hike.alt" data-n="6" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills">
+      <div class="container">
+        <h2 data-i18n="skills.h">Skills</h2>
+        <div class="skill-group">
+          <h3 data-i18n="skills.lang">Languages</h3>
+          <ul class="tags"><li>C</li><li>C++</li><li>C#</li><li>Python</li><li>Java</li><li>JavaScript</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Web</h3>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>PHP</li><li>Django</li><li>Next.js</li><li>Tailwind CSS</li><li data-i18n="skills.react">React (basics)</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3 data-i18n="skills.data">Data</h3>
+          <ul class="tags"><li>Pandas</li><li>NumPy</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3 data-i18n="skills.db">Databases</h3>
+          <ul class="tags"><li>SQL</li><li>MySQL</li><li>PostgreSQL</li><li>Supabase</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3 data-i18n="skills.tools">Tools</h3>
+          <ul class="tags"><li>Git</li><li>GitHub</li><li>Docker</li><li>CI/CD</li><li>Linux (Ubuntu, Kali)</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section id="experience">
+      <div class="container">
+        <h2 data-i18n="exp.h">Experience &amp; Education</h2>
+        <ol class="timeline">
+          <li>
+            <p class="date" data-i18n="exp.d1">June 2026</p>
+            <h3 data-i18n="exp.t1">IT Department Intern</h3>
+            <p class="org">LEONI · Kalaa Kebira</p>
+            <p data-i18n="exp.p1">Built network cables and helped install network outlets.</p>
+          </li>
+          <li>
+            <p class="date" data-i18n="exp.d2">2024 – Present</p>
+            <h3 data-i18n="exp.t2">Bachelor's in Computer Science</h3>
+            <p class="org" data-i18n="exp.org2">ISITCom (Higher Institute of Computer Science and Communication Technologies) · Hammam Sousse</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects">
+      <div class="container">
+        <h2 data-i18n="proj.h">Projects</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Mawjoud</h3>
+            <p data-i18n="proj.mawjoud">Find a medicine by typing its name or scanning its barcode, then see the nearest pharmacies that have it in stock on a map. Includes a pharmacy dashboard to update stock levels.</p>
+            <ul class="tags"><li>Next.js</li><li>Tailwind CSS</li><li>Supabase</li><li>Leaflet</li></ul>
+            <a class="link" href="https://github.com/Nouhaounalla/mawjoud" target="_blank" rel="noopener" data-i18n="proj.github">View on GitHub →</a>
+          </article>
+
+          <article class="card">
+            <h3>StudySOS</h3>
+            <p data-i18n="proj.studysos">A student help platform: post questions and get answers, book tutoring sessions with tutors, and chat in real time. Includes an admin dashboard for moderation and statistics.</p>
+            <ul class="tags"><li>Django</li><li>PostgreSQL</li><li>WebSockets</li><li>JWT</li></ul>
+            <a class="link" href="https://github.com/Nouhaounalla/StudySOS" target="_blank" rel="noopener" data-i18n="proj.github">View on GitHub →</a>
+          </article>
+
+          <article class="card featured">
+            <h3>Omegatheque</h3>
+            <p data-i18n="proj.omega">A working virtual library web app, letting users browse and explore a book collection in the browser.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <a class="link" href="https://github.com/Nouhaounalla/Omegatheque" target="_blank" rel="noopener" data-i18n="proj.github">View on GitHub →</a>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="proj.retail.t">Retail Inventory Management System</h3>
+            <p data-i18n="proj.retail">A Python system for tracking stock levels and managing a retail store's inventory.</p>
+            <ul class="tags"><li>Python</li></ul>
+            <a class="link" href="https://www.datacamp.com/datalab/w/1468623d-a7be-4b04-9398-db6b18222a3e" target="_blank" rel="noopener" data-i18n="proj.view">View project →</a>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="proj.netflix.t">Netflix Movies Investigation</h3>
+            <p data-i18n="proj.netflix">Exploratory data analysis of Netflix movie data to uncover trends in content over the years.</p>
+            <ul class="tags"><li>Python</li><li>Pandas</li></ul>
+            <a class="link" href="https://www.datacamp.com/datalab/w/220391bc-6408-49c5-8983-5c11b0d2c973" target="_blank" rel="noopener" data-i18n="proj.view">View project →</a>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="proj.pm.t">Data-Driven Product Management</h3>
+            <p data-i18n="proj.pm">A market analysis using data to support product decisions.</p>
+            <ul class="tags"><li>Python</li><li>Pandas</li></ul>
+            <a class="link" href="https://www.datacamp.com/datalab/w/dd88808a-1ce8-469a-9780-b4f89a4e63ea" target="_blank" rel="noopener" data-i18n="proj.view">View project →</a>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="proj.cal.t">Calorie Consumption Calculator</h3>
+            <p data-i18n="proj.cal">A Python tool that estimates calorie intake from the foods a user enters.</p>
+            <ul class="tags"><li>Python</li></ul>
+            <a class="link" href="https://www.datacamp.com/datalab/w/79b134a1-6811-4e3d-a835-242b4a8a2279" target="_blank" rel="noopener" data-i18n="proj.view">View project →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATIONS ================= -->
+    <!-- Course titles stay in English: they are the official DataCamp names. -->
+    <section id="certifications">
+      <div class="container">
+        <h2 data-i18n="cert.h">Certifications &amp; Events</h2>
+
+        <p class="sub-heading" data-i18n="cert.track">Skill Track</p>
+        <ul class="cert-list">
+          <li><span class="name"><a href="https://www.datacamp.com/statement-of-accomplishment/track/83f368aae955b4a721be69726035ea619e495f79" target="_blank" rel="noopener">Python Programming Fundamentals</a></span><span class="issuer" data-i18n="cert.trackIssuer">DataCamp · Skill Track</span><span class="date" data-date="2025-03"></span></li>
+        </ul>
+
+        <p class="sub-heading"><span data-i18n="cert.courses">Courses</span> <span class="count" data-i18n="cert.count">· 15 completed on DataCamp</span></p>
+        <ul class="course-grid">
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/7fe3c08271838e5b5c2b5cdac4a8e8134bbbe7a8" target="_blank" rel="noopener">Image Processing in Python</a><span data-date="2026-05"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/ee25e9c4b34537c03536e4fa1172bd031d4a0e60" target="_blank" rel="noopener">Object-Oriented Programming in Python</a><span data-date="2026-03"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/0d802ee9ef588f8742e7a894c3a4f9e54a49f23e" target="_blank" rel="noopener">Introduction to Statistics in Python</a><span data-date="2026-03"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/3a36a5c8df1a8a7047340644973a487ee34574d4" target="_blank" rel="noopener">Data Manipulation with pandas</a><span data-date="2025-10"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/eea711fdf70a48b2aca2e65750a4a7e10f39d5b0" target="_blank" rel="noopener">Introduction to Java</a><span data-date="2025-07"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/05dbc833519735e5e9e9afa89179b1c5ce74eb92" target="_blank" rel="noopener">Introduction to Functions in Python</a><span data-date="2025-04"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/5a328e8b553b636d3468413eaf807a9824091028" target="_blank" rel="noopener">Introduction to Data Science in Python</a><span data-date="2025-04"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/1382acbbef43d25e6b79b5f8b616329220b206bd" target="_blank" rel="noopener">Introduction to SQL</a><span data-date="2025-04"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/fbcb1c9ab543b7582de2acc42403e29714261e26" target="_blank" rel="noopener">Introduction to Object-Oriented Programming in Python</a><span data-date="2025-04"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/1e93f94437225c6b331aa1e7d1a0aa61a00f46c1" target="_blank" rel="noopener">Data Types in Python</a><span data-date="2025-03"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/c17c038aefc61e5f1ed26bd62e336423224a631d" target="_blank" rel="noopener">Python Toolbox</a><span data-date="2025-03"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/702ed2e65a49dd82e8697282ddaa14954dde365b" target="_blank" rel="noopener">Intermediate Python for Developers</a><span data-date="2025-03"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/97383d8d69a3d44aacbb48d560ba4ea5c347e61b" target="_blank" rel="noopener">Introduction to Python for Developers</a><span data-date="2025-03"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/0d20184e207e83960a436501a24d49032dfaa86f" target="_blank" rel="noopener">Intermediate Python</a><span data-date="2025-03"></span></li>
+          <li><a href="https://www.datacamp.com/statement-of-accomplishment/course/bf815878c6a544bed5d33bb9e9e64d930215a378" target="_blank" rel="noopener">Introduction to Python</a><span data-date="2025-02"></span></li>
+        </ul>
+
+        <p class="learning" data-i18n="cert.learning"><strong>Currently learning:</strong> Associate Data Scientist in Python (career track), SQL Fundamentals, Python Data Fundamentals, Developing AI Applications</p>
+
+        <p class="sub-heading" data-i18n="cert.events">Hackathons &amp; Workshops</p>
+        <ul class="cert-list">
+          <li><span class="name" data-i18n="ev.liltech">LILTECH 2026 Hackathon: Certificate of Appreciation</span><span class="issuer" data-i18n="ev.liltechIssuer">GDG On Campus EPI × ISITCom Google Club · Team “LilHackers”</span><span class="date" data-date="2026-11"></span></li>
+          <li><span class="name" data-i18n="ev.explore">Workshop: “Explore, Debate &amp; Shape Your Future”</span><span class="issuer">ISITCom Google Club</span><span class="date" data-date="2026-11"></span></li>
+          <li><span class="name" data-i18n="ev.backend">Backend Development Workshop</span><span class="issuer">ISITCom Google Club</span><span class="date" data-date="2026-04"></span></li>
+          <li><span class="name" data-i18n="ev.react">“Start Your React Journey” Workshop</span><span class="issuer">ISITCom Google Club</span><span class="date" data-date="2026-04"></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 data-i18n="contact.h">Contact</h2>
+        <p class="lead" data-i18n="contact.lead">I'm currently looking for internship opportunities. If you'd like to work together or just say hello, feel free to reach out.</p>
+        <ul class="contact-links">
+          <li>
+            <a href="mailto:nouhaounallah0@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg>
+              nouhaounallah0@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/nouha-aounallah13" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.850 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.130zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.230.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Nouhaounalla" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year">2026</span> Nouha Aounallah</div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       FRENCH TRANSLATIONS: edit the French text here.
+       (English comes from the HTML above.)
+       ========================================================= */
+    var FR = {
+      "skip": "Aller au contenu",
+      "nav.about": "À propos",
+      "nav.experience": "Parcours",
+      "nav.projects": "Projets",
+      "nav.certs": "Certifications",
+      "nav.contact": "Contact",
+
+      "hero.title": "Développeuse Full-Stack Junior",
+      "hero.hi": "Bonjour, je suis Nouha Aounallah.",
+      "hero.lead": "Étudiante en informatique qui aime créer des projets web simples et utiles, et explorer les données avec Python.",
+      "hero.location": "Sousse, Tunisie · À la recherche d'un stage",
+      "hero.cta1": "Voir mes projets",
+      "hero.cta2": "Me contacter",
+
+      "about.h": "À propos",
+      "about.p1": "Je suis étudiante en troisième année de licence en informatique à l'ISITCom (Hammam Sousse), passionnée par la programmation, avec un intérêt particulier pour le développement web et le design graphique.",
+      "about.p2": "J'aime transformer des idées en projets concrets, des interfaces front-end à l'analyse de données avec Python. Je recherche actuellement un stage pour mettre mes compétences en pratique, apprendre auprès de développeurs expérimentés et contribuer à de vrais produits.",
+      "about.lang": "Langues",
+      "lang.ar": "Arabe",
+      "lang.fr": "Français",
+      "lang.en": "Anglais",
+      "lang.native": "Langue maternelle",
+      "lang.fluent": "Courant",
+      "about.interests": "Centres d'intérêt",
+      "int.hiking": "Randonnée",
+      "int.music": "Musique",
+      "int.chess": "Échecs",
+      "int.note": "Cliquez sur Randonnée pour voir les photos, ou sur Échecs pour me défier sur chess.com.",
+      "hike.h": "Randonnées",
+      "hike.close": "Fermer ✕",
+      "hike.alt": "Randonnée, photo",
+
+      "skills.h": "Compétences",
+      "skills.lang": "Langages",
+      "skills.react": "React (bases)",
+      "skills.data": "Données",
+      "skills.db": "Bases de données",
+      "skills.tools": "Outils",
+
+      "exp.h": "Expérience & Formation",
+      "exp.d1": "Juin 2026",
+      "exp.t1": "Stagiaire au département informatique",
+      "exp.p1": "Fabrication de câbles réseau et aide à l'installation des prises réseau.",
+      "exp.d2": "2024 – Aujourd'hui",
+      "exp.t2": "Licence en Sciences Informatiques",
+      "exp.org2": "ISITCom (Institut Supérieur d'Informatique et des Technologies de Communication) · Hammam Sousse",
+
+      "proj.h": "Projets",
+      "proj.github": "Voir sur GitHub →",
+      "proj.view": "Voir le projet →",
+      "proj.mawjoud": "Trouvez un médicament en tapant son nom ou en scannant son code-barres, puis voyez sur une carte les pharmacies les plus proches qui l'ont en stock. Inclut un espace pharmacie pour mettre à jour les stocks.",
+      "proj.studysos": "Une plateforme d'entraide étudiante : poser des questions et obtenir des réponses, réserver des séances de tutorat et discuter en temps réel. Inclut un tableau de bord admin pour la modération et les statistiques.",
+      "proj.omega": "Une bibliothèque virtuelle fonctionnelle qui permet de parcourir et d'explorer une collection de livres dans le navigateur.",
+      "proj.retail.t": "Système de gestion des stocks (commerce de détail)",
+      "proj.retail": "Un système en Python pour suivre les niveaux de stock et gérer l'inventaire d'un magasin.",
+      "proj.netflix.t": "Analyse des films Netflix",
+      "proj.netflix": "Analyse exploratoire des données des films Netflix pour dégager les tendances du catalogue au fil des années.",
+      "proj.pm.t": "Gestion de produit basée sur les données",
+      "proj.pm": "Une analyse de marché s'appuyant sur les données pour orienter les décisions produit.",
+      "proj.cal.t": "Calculateur de consommation de calories",
+      "proj.cal": "Un outil Python qui estime l'apport calorique à partir des aliments saisis par l'utilisateur.",
+
+      "cert.h": "Certifications & Événements",
+      "cert.track": "Parcours de compétences",
+      "cert.trackIssuer": "DataCamp · Parcours de compétences",
+      "cert.courses": "Cours",
+      "cert.count": "· 15 terminés sur DataCamp",
+      "cert.learning": "<strong>En cours d'apprentissage :</strong> Associate Data Scientist in Python (parcours carrière), SQL Fundamentals, Python Data Fundamentals, Developing AI Applications",
+      "cert.events": "Hackathons & Ateliers",
+      "ev.liltech": "Hackathon LILTECH 2026 : Certificat de reconnaissance",
+      "ev.liltechIssuer": "GDG On Campus EPI × ISITCom Google Club · Équipe « LilHackers »",
+      "ev.explore": "Atelier « Explore, Debate &amp; Shape Your Future »",
+      "ev.backend": "Atelier Développement Backend",
+      "ev.react": "Atelier « Start Your React Journey »",
+
+      "contact.h": "Contact",
+      "contact.lead": "Je recherche actuellement un stage. Si vous souhaitez collaborer ou simplement dire bonjour, n'hésitez pas à me contacter."
+    };
+
+    var META = {
+      en: { title: "Nouha Aounallah · Junior Full-Stack Developer",
+            desc: "Portfolio of Nouha Aounallah, Junior Full-Stack Developer and Computer Science student at ISITCom, Tunisia." },
+      fr: { title: "Nouha Aounallah · Développeuse Full-Stack Junior",
+            desc: "Portfolio de Nouha Aounallah, développeuse Full-Stack junior et étudiante en informatique à l'ISITCom, Tunisie." }
+    };
+
+    (function () {
+      var root = document.documentElement;
+
+      /* ---------- Language ---------- */
+      var langBtn = document.getElementById('langToggle');
+      var nodes = document.querySelectorAll('[data-i18n]');
+      // Remember the English text written in the HTML
+      nodes.forEach(function (el) { el.dataset.en = el.innerHTML; });
+
+      function formatDates(lang) {
+        var fmt = new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { month: 'short', year: 'numeric' });
+        document.querySelectorAll('[data-date]').forEach(function (el) {
+          var p = el.dataset.date.split('-');
+          var s = fmt.format(new Date(+p[0], +p[1] - 1, 1));
+          el.textContent = s.charAt(0).toUpperCase() + s.slice(1);
+        });
+      }
+
+      function setLang(lang) {
+        nodes.forEach(function (el) {
+          var key = el.dataset.i18n;
+          el.innerHTML = (lang === 'fr' && FR[key]) ? FR[key] : el.dataset.en;
+        });
+        root.lang = lang;
+        document.title = META[lang].title;
+        document.querySelector('meta[name="description"]').content = META[lang].desc;
+        formatDates(lang);
+        document.querySelectorAll('[data-i18n-alt]').forEach(function (img) {
+          img.alt = (lang === 'fr' ? FR['hike.alt'] : 'Hiking, photo') + ' ' + img.dataset.n;
+        });
+        // The button shows the OTHER language
+        langBtn.textContent = lang === 'fr' ? 'EN' : 'FR';
+        langBtn.lang = lang === 'fr' ? 'en' : 'fr';
+        langBtn.setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer en français');
+        updateThemeLabel();
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+      }
+
+      langBtn.addEventListener('click', function () {
+        setLang(root.lang === 'fr' ? 'en' : 'fr');
+      });
+
+      /* ---------- Dark mode ---------- */
+      var themeBtn = document.getElementById('themeToggle');
+      function updateThemeLabel() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        var fr = root.lang === 'fr';
+        themeBtn.querySelector('span').textContent = dark ? '☀' : '☾';
+        themeBtn.setAttribute('aria-label', dark
+          ? (fr ? 'Passer en mode clair' : 'Switch to light mode')
+          : (fr ? 'Passer en mode sombre' : 'Switch to dark mode'));
+      }
+      function setTheme(theme) {
+        if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+        else root.removeAttribute('data-theme');
+        updateThemeLabel();
+      }
+      themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+
+      /* ---------- Hiking photos toggle ---------- */
+      var hikeBtn = document.getElementById('hikingToggle');
+      var hikeSection = document.getElementById('hiking');
+      function setHiking(show) {
+        if (show) hikeSection.removeAttribute('hidden');
+        else hikeSection.setAttribute('hidden', '');
+        hikeBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+        if (show) {
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          hikeSection.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        } else {
+          hikeBtn.focus();
+        }
+      }
+      hikeBtn.addEventListener('click', function () {
+        setHiking(hikeSection.hasAttribute('hidden'));
+      });
+      document.getElementById('hikingClose').addEventListener('click', function () { setHiking(false); });
+
+      /* ---------- Start-up ---------- */
+      var savedTheme = null, savedLang = null;
+      try { savedTheme = localStorage.getItem('theme'); savedLang = localStorage.getItem('lang'); } catch (e) {}
+      if (savedTheme === 'dark') setTheme('dark');
+      // Saved choice first, otherwise follow the visitor's browser language
+      var startLang = savedLang || ((navigator.language || 'en').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+      setLang(startLang);
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
